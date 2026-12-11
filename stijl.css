@@ -25,7 +25,6 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-[hidden] { display: none !important; }
 
 body {
   background: var(--papier);
@@ -74,6 +73,7 @@ body:has(#achterkant:target) .naar-voor { display: inline; }
 body:has(#achterkant:target) .naar-achter { display: none; }
 
 .intro { padding: 4rem 0 3.5rem; max-width: 40rem; }
+.intro p + p { margin-top: 1rem; }
 h1 {
   font-size: clamp(1.75rem, 4.5vw, 2.5rem);
   line-height: 1.2;
@@ -102,29 +102,8 @@ dd:last-child { margin-bottom: 0; }
 .contact p + p { margin-top: 0.25rem; }
 .contact .naam { font-weight: 600; }
 
-/* Achterkant: zoeken en kaarten */
+/* Achterkant: kaarten */
 #achterkant .intro { padding-bottom: 2rem; }
-
-.zoekbalk {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.5rem;
-}
-#zoek {
-  flex: 1 1 16rem;
-  background: var(--vak);
-  color: var(--tekst);
-  border: 1px solid var(--rand);
-  border-radius: 0;
-  padding: 0.7rem 1rem;
-  font: 400 1rem/1.4 var(--mono);
-  -webkit-appearance: none;
-  appearance: none;
-}
-#zoek::placeholder { color: var(--zacht); }
-#zoek:focus { outline: 0; border-color: var(--accent); }
 
 /* Een groep kaarten: label erboven, kaarten over de volle breedte */
 section.groep { display: block; }
@@ -145,7 +124,6 @@ section.groep { display: block; }
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
-#leeg { color: var(--zacht); padding-bottom: 2.5rem; }
 .terug { padding-bottom: 2.5rem; }
 
 footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
