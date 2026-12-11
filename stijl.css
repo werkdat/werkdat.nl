@@ -14,6 +14,7 @@
 
 :root {
   --papier: #161514;
+  --vak: #0b0c0c;
   --tekst: #ebdbb2;
   --zacht: #998b78;
   --lijn: #4a433e;
@@ -59,6 +60,7 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
   border-bottom: 1px solid var(--rand);
 }
 .merk { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+a.merk { color: inherit; text-decoration: none; }
 
 .intro { padding: 4rem 0 3.5rem; max-width: 40rem; }
 h1 {
@@ -83,13 +85,36 @@ dt { font-weight: 600; }
 dd { margin-bottom: 1.25rem; }
 dd:last-child { margin-bottom: 0; }
 
+.meer { grid-column: 2; }
+
 .contact p + p { margin-top: 0.25rem; }
-.contact .naam { font-weight: 600; margin-top: 1.25rem; }
+.contact .naam { font-weight: 600; }
+
+/* Tweede pagina: kaarten */
+.kaarten {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding-bottom: 2.5rem;
+}
+.kaart {
+  background: var(--vak);
+  border: 1px solid var(--lijn);
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.kaart h2 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.terug { padding-bottom: 2.5rem; }
 
 footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
 
 @media (max-width: 40rem) {
   body { font-size: 1.125rem; }
   section:not(.intro) { grid-template-columns: 1fr; gap: 0.75rem; }
+  .meer { grid-column: 1; }
+  .kaarten { grid-template-columns: 1fr; }
   .intro { padding: 2.5rem 0; }
 }
