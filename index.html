@@ -13,9 +13,14 @@
 <header class="kop">
   <span class="merk">Werkdat</span>
   <span class="label">Automatisering op maat</span>
+  <a class="keer naar-achter" href="#achterkant">Achterkant →</a>
+  <a class="keer naar-voor" href="#voorkant">← Voorkant</a>
 </header>
 
 <main>
+
+<!-- Voorkant: de binnenkomer -->
+<div class="zijde" id="voorkant">
 
 <section class="intro">
   <h1>Zorg dat je informatiehuishouding op orde is. Dan doet die de rest.</h1>
@@ -60,7 +65,7 @@
     <dt>Klein en begrijpelijk</dt>
     <dd>Liever drie losse modules die samenwerken dan één groot pakket.</dd>
   </dl>
-  <p class="meer"><a href="uitgangspunten.html">Wat ik belangrijk vind →</a></p>
+  <p class="meer"><a href="#achterkant">Meer op de achterkant →</a></p>
 </section>
 
 <section class="contact">
@@ -72,11 +77,146 @@
   </div>
 </section>
 
+</div>
+
+<!-- Achterkant: zoekbare kaarten -->
+<div class="zijde" id="achterkant">
+
+<div class="intro">
+  <h1>De achterkant.</h1>
+  <p>Wat ik belangrijk vind en wat ik heb gebouwd, als kaarten.</p>
+</div>
+
+<div class="zoekbalk" hidden>
+  <input id="zoek" type="search" placeholder="Zoek in de kaarten" aria-label="Zoek in de kaarten" autocomplete="off">
+  <div class="soorten">
+    <button type="button" data-soort="alles" aria-pressed="true">Alles</button>
+    <button type="button" data-soort="uitgangspunt" aria-pressed="false">Uitgangspunten</button>
+    <button type="button" data-soort="project" aria-pressed="false">Projecten</button>
+  </div>
+</div>
+
+<div class="kaarten">
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Van jou</h2>
+    <p>Je gegevens zijn zelf in te zien, te exporteren en elders weer in te lezen. Je zit niet vast aan een leverancier, en ook niet aan mij.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Lokaal</h2>
+    <p>Je gegevens staan in Nederland, niet bij de grote Amerikaanse techbedrijven.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Back-ups</h2>
+    <p>Automatisch, en ook op een tweede locatie buiten de deur. Daar hoef je zelf niet aan te denken.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Toekomstbestendig</h2>
+    <p>Open formaten, geen gesloten formaat van een leverancier. Geen tijdelijke oplossingen: elke stap dient het vervolg.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Simpel</h2>
+    <p>Het moet je werk makkelijker maken. Wat je niet zonder uitleg snapt, richt ik anders in.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Eenduidig</h2>
+    <p>Eén bron, één plek. Eén keer vastgelegd en overal hergebruikt.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Schaalbaar</h2>
+    <p>Gebouwd om zelfstandig te draaien en mee te groeien. Er komt iets bij, er hoeft niets te verhuizen.</p>
+  </article>
+
+  <article class="kaart" data-soort="uitgangspunt">
+    <p class="label">Uitgangspunt</p>
+    <h2>Kostendekkend</h2>
+    <p>Werkdat is een kleine onderneming naast een vaste baan. Maatwerk hoeft daardoor niet de hoofdprijs te kosten, ook niet voor een vereniging.</p>
+  </article>
+
+  <article class="kaart" data-soort="project">
+    <p class="label">Project</p>
+    <h2>Kennis-wiki</h2>
+    <p>Een wiki voor één vakgebied: honderden notities, begrippen en bronnen die naar elkaar verwijzen. Gebouwd uit Markdown-bestanden.</p>
+  </article>
+
+  <article class="kaart" data-soort="project">
+    <p class="label">Project</p>
+    <h2>Thuissysteem</h2>
+    <p>Een systeem voor één familie, op eigen servers: één voordeur, één account per persoon, een gedeelde wiki en een assistent in de chat.</p>
+  </article>
+
+  <article class="kaart" data-soort="project">
+    <p class="label">Project</p>
+    <h2>Dorpswiki</h2>
+    <p>Een online wiki voor een dorp. In opbouw.</p>
+  </article>
+
+  <article class="kaart" data-soort="project">
+    <p class="label">Project</p>
+    <h2>Deze site</h2>
+    <p>Eén HTML-bestand met twee zijdes, zonder framework. De lettertypes staan bij de site zelf; er zijn geen cookies en er is geen tracking.</p>
+  </article>
+
+</div>
+
+<p id="leeg" hidden>Geen kaart gevonden.</p>
+
+<p class="terug"><a href="#voorkant">← Naar de voorkant</a></p>
+
+</div>
+
 </main>
 
 <footer>
   <p class="label">Statische HTML. Geen cookies, geen tracking.</p>
 </footer>
+
+<script>
+/* Zoeken en filteren op de achterkant. Zonder script blijven alle kaarten gewoon zichtbaar. */
+(function () {
+  var balk = document.querySelector('.zoekbalk');
+  var zoek = document.getElementById('zoek');
+  var knoppen = balk.querySelectorAll('button');
+  var kaarten = document.querySelectorAll('.kaart');
+  var leeg = document.getElementById('leeg');
+  var soort = 'alles';
+
+  function toon() {
+    var q = zoek.value.trim().toLowerCase();
+    var n = 0;
+    kaarten.forEach(function (k) {
+      var past = (soort === 'alles' || k.dataset.soort === soort) &&
+                 k.textContent.toLowerCase().indexOf(q) !== -1;
+      k.hidden = !past;
+      if (past) n++;
+    });
+    leeg.hidden = n > 0;
+  }
+
+  zoek.addEventListener('input', toon);
+  knoppen.forEach(function (b) {
+    b.addEventListener('click', function () {
+      soort = b.dataset.soort;
+      knoppen.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      toon();
+    });
+  });
+  balk.hidden = false;
+})();
+</script>
 
 </body>
 </html>
