@@ -124,7 +124,6 @@ section.groep { display: block; }
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
-.terug { padding-bottom: 2.5rem; }
 
 footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
 
