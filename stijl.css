@@ -103,7 +103,7 @@ dd:last-child { margin-bottom: 0; }
 .contact .naam { font-weight: 600; }
 
 /* Achterkant: kaarten */
-#achterkant .intro { padding-bottom: 2rem; }
+#achterkant .groep:first-child { border-top: 0; padding-top: 2.5rem; }
 
 /* Een groep kaarten: label erboven, kaarten over de volle breedte */
 section.groep { display: block; }
