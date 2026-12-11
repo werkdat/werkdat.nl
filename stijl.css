@@ -63,6 +63,7 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
   border-bottom: 1px solid var(--rand);
 }
 .merk { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+.stip { width: 1.1em; height: 1.1em; margin-right: 0.45em; vertical-align: -0.2em; }
 .keer { margin-left: auto; text-decoration: none; }
 
 /* Twee zijdes: de achterkant verschijnt bij #achterkant in het adres */
