@@ -1,4 +1,5 @@
-/* Stijl: zie CLAUDE.md. Kleuren uit Vincents Zed-thema "Gruvbox Zwart", één accent. */
+/* Stijl: zie CLAUDE.md. Kleuren uit Vincents Zed-thema "Gruvbox Zwart", één accent.
+   Bladspiegel: één kolom van 40rem, gecentreerd. Voor- en achterkant delen dezelfde marges. */
 
 @font-face {
   font-family: "IBM Plex Sans";
@@ -21,6 +22,7 @@
   --rand: #7c6f64;
   --accent: #ff8934;
   --mono: "Liberation Mono", ui-monospace, monospace;
+  --marge: 1.5rem;
   color-scheme: dark;
 }
 
@@ -30,9 +32,9 @@ body {
   background: var(--papier);
   color: var(--tekst);
   font: 400 1.1875rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
-  max-width: 60rem;
+  max-width: calc(40rem + 2 * var(--marge));
   margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+  padding: 2rem var(--marge) 4rem;
 }
 
 a { color: var(--accent); text-underline-offset: 0.2em; }
@@ -72,58 +74,61 @@ body:has(#achterkant:target) #voorkant { display: none; }
 body:has(#achterkant:target) .naar-voor { display: inline; }
 body:has(#achterkant:target) .naar-achter { display: none; }
 
-.intro { padding: 4rem 0 3.5rem; max-width: 40rem; }
-.intro p + p { margin-top: 1.25rem; }
+/* Voorkant: het verhaal en de ondertekening */
+.intro { padding: 3.5rem 0 3rem; }
 h1 {
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.625rem, 6vw, 2.5rem);
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
+.intro p { text-wrap: pretty; }
+.intro p + p { margin-top: 1.25rem; }
 
-/* Voorkant: contact, en de lijn boven elke groep op de achterkant */
-section:not(.intro) {
-  display: grid;
-  grid-template-columns: 12rem 1fr;
-  gap: 1rem 2rem;
-  padding: 1.5rem 0 2.5rem;
+.contact {
   border-top: 1px solid var(--lijn);
+  padding: 1.5rem 0 2.5rem;
+  font-style: normal;
 }
-section h2.label { padding-top: 0.35rem; }
-
-.contact div { max-width: 38rem; }
 .contact p + p { margin-top: 0.25rem; }
 .contact .naam { font-weight: 600; }
 
-/* Achterkant: kaarten */
-#achterkant .groep:first-child { border-top: 0; padding-top: 2.5rem; }
-
-/* Een groep kaarten: label erboven, kaarten over de volle breedte */
-section.groep { display: block; }
-.groep h2.label { padding: 0 0 1rem; }
+/* Achterkant: groepen met kaarten */
+.groep {
+  border-top: 1px solid var(--lijn);
+  padding: 1.5rem 0 2.5rem;
+}
+.groep:first-child { border-top: 0; padding-top: 2.5rem; }
+.groep h2.label { padding-bottom: 1rem; }
 
 .kaarten {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 0.75rem;
 }
 .kaart {
   background: var(--vak);
   border: 1px solid var(--lijn);
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1rem 1.25rem 1.25rem;
 }
 .kaart h3 {
   font-size: 1.1875rem;
   font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 
 footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
 
-@media (max-width: 40rem) {
-  body { font-size: 1.125rem; }
-  section:not(.intro) { grid-template-columns: 1fr; gap: 0.75rem; }
-  .kaarten { grid-template-columns: 1fr; }
+/* Telefoon: kopregel onder de naam, kaarten onder elkaar */
+@media (max-width: 36rem) {
+  :root { --marge: 1.25rem; }
+  body { font-size: 1.125rem; padding-top: 1.5rem; }
+  .kop .label { order: 1; flex-basis: 100%; }
   .intro { padding: 2.5rem 0; }
+  h1 { margin-bottom: 1.5rem; }
+  .kaarten { grid-template-columns: 1fr; }
+  .kaart h3 { font-size: 1.125rem; }
 }
