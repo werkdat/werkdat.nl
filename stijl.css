@@ -20,7 +20,6 @@
   --lijn: #4a433e;
   --rand: #7c6f64;
   --accent: #ff8934;
-  --gekozen: #472c15;
   --mono: "Liberation Mono", ui-monospace, monospace;
   color-scheme: dark;
 }
@@ -39,7 +38,7 @@ body {
 
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { color: #fe8019; }
-a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 ::selection { background: rgba(254, 128, 25, 0.24); }
 
 .label, .mono, .keer { font-family: var(--mono); }
@@ -127,38 +126,21 @@ dd:last-child { margin-bottom: 0; }
 #zoek::placeholder { color: var(--zacht); }
 #zoek:focus { outline: 0; border-color: var(--accent); }
 
-.soorten { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.soorten button {
-  background: none;
-  color: var(--zacht);
-  border: 1px solid var(--lijn);
-  border-radius: 0;
-  padding: 0.55rem 0.8rem;
-  font: 400 0.8125rem/1.2 var(--mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.soorten button:hover { color: var(--tekst); }
-.soorten button[aria-pressed="true"] {
-  background: var(--gekozen);
-  border-color: var(--rand);
-  color: var(--tekst);
-}
+/* Een groep kaarten: label erboven, kaarten over de volle breedte */
+section.groep { display: block; }
+.groep h2.label { padding: 0 0 1rem; }
 
 .kaarten {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  padding-bottom: 2.5rem;
 }
 .kaart {
   background: var(--vak);
   border: 1px solid var(--lijn);
-  padding: 1.1rem 1.5rem 1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
 }
-.kaart .label { margin-bottom: 0.6rem; }
-.kaart h2 {
+.kaart h3 {
   font-size: 1.1875rem;
   font-weight: 600;
   margin-bottom: 0.4rem;
