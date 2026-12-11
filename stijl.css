@@ -1,0 +1,95 @@
+/* Stijl: zie CLAUDE.md. Kleuren uit Vincents Zed-thema "Gruvbox Zwart", één accent. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Liberation Mono";
+  src: url("fonts/LiberationMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --papier: #161514;
+  --tekst: #ebdbb2;
+  --zacht: #998b78;
+  --lijn: #4a433e;
+  --rand: #7c6f64;
+  --accent: #ff8934;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--papier);
+  color: var(--tekst);
+  font: 400 1.1875rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: #fe8019; }
+a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+::selection { background: rgba(254, 128, 25, 0.24); }
+
+.label, .mono {
+  font-family: "Liberation Mono", ui-monospace, monospace;
+}
+.label {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--zacht);
+}
+.mono { font-size: 0.85em; }
+.klein { font-size: 0.75rem; color: var(--zacht); }
+
+.kop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rand);
+}
+.merk { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+
+.intro { padding: 4rem 0 3.5rem; max-width: 40rem; }
+h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+section:not(.intro) {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 1rem 2rem;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--lijn);
+}
+section h2.label { padding-top: 0.35rem; }
+
+dl, .contact div { max-width: 38rem; }
+dt { font-weight: 600; }
+dd { margin-bottom: 1.25rem; }
+dd:last-child { margin-bottom: 0; }
+
+.contact p + p { margin-top: 0.25rem; }
+.contact .naam { font-weight: 600; margin-top: 1.25rem; }
+
+footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
+
+@media (max-width: 40rem) {
+  body { font-size: 1.125rem; }
+  section:not(.intro) { grid-template-columns: 1fr; gap: 0.75rem; }
+  .intro { padding: 2.5rem 0; }
+}

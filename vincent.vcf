@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Vincent;;;
+FN:Vincent
+ORG:Werkdat
+TITLE:Automatisering op maat
+EMAIL;TYPE=WORK:hallo@werkdat.nl
+URL:https://werkdat.nl
+END:VCARD
