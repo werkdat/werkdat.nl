@@ -73,7 +73,7 @@ body:has(#achterkant:target) .naar-voor { display: inline; }
 body:has(#achterkant:target) .naar-achter { display: none; }
 
 .intro { padding: 4rem 0 3.5rem; max-width: 40rem; }
-.intro p + p { margin-top: 1rem; }
+.intro p + p { margin-top: 1.25rem; }
 h1 {
   font-size: clamp(1.75rem, 4.5vw, 2.5rem);
   line-height: 1.2;
@@ -82,7 +82,7 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
-/* Voorkant */
+/* Voorkant: contact, en de lijn boven elke groep op de achterkant */
 section:not(.intro) {
   display: grid;
   grid-template-columns: 12rem 1fr;
@@ -92,13 +92,7 @@ section:not(.intro) {
 }
 section h2.label { padding-top: 0.35rem; }
 
-dl, .contact div { max-width: 38rem; }
-dt { font-weight: 600; }
-dd { margin-bottom: 1.25rem; }
-dd:last-child { margin-bottom: 0; }
-
-.meer { grid-column: 2; }
-
+.contact div { max-width: 38rem; }
 .contact p + p { margin-top: 0.25rem; }
 .contact .naam { font-weight: 600; }
 
@@ -130,7 +124,6 @@ footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
 @media (max-width: 40rem) {
   body { font-size: 1.125rem; }
   section:not(.intro) { grid-template-columns: 1fr; gap: 0.75rem; }
-  .meer { grid-column: 1; }
   .kaarten { grid-template-columns: 1fr; }
   .intro { padding: 2.5rem 0; }
 }
