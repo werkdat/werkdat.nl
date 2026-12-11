@@ -89,7 +89,6 @@ h1 {
 }
 .intro p { text-wrap: pretty; }
 .intro p + p { margin-top: 1.25rem; }
-.intro .leus { font-weight: 600; }
 
 .contact {
   border-top: 1px solid var(--lijn);
