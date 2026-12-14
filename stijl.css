@@ -90,14 +90,36 @@ h1 {
 .intro p { text-wrap: pretty; }
 .intro p + p { margin-top: 1.25rem; }
 
-/* Schema onder de alinea: verspreid, één plek, inzetten */
-.schema { display: block; width: 100%; max-width: 28rem; margin-top: 3rem; }
-.schema text { font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
-.schema .los { fill: var(--zacht); }
-.schema .vast { fill: var(--tekst); }
-.schema .lijn { stroke: var(--rand); stroke-width: 1; fill: none; }
-.schema .plek { fill: var(--vak); stroke: var(--rand); stroke-width: 1; }
-.schema .punt { fill: var(--accent); }
+/* Schema onder de alinea: vier bronnen, één plek, drie uitkomsten.
+   Alleen lijnen van 1px en tekst; de stip is die van het logo. */
+.schema {
+  display: flex;
+  align-items: center;
+  max-width: 30rem;
+  margin-top: 3rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 2rem;
+}
+.schema ul { list-style: none; padding: 0; position: relative; }
+.schema li { display: flex; align-items: center; white-space: nowrap; }
+.schema li::before, .schema li::after { border-top: 1px solid var(--rand); }
+.schema .in { color: var(--zacht); }
+.schema .in li::after { content: ""; flex: 1; min-width: 1rem; margin-left: 0.6em; }
+.schema .uit li::before { content: ""; width: 1rem; margin-right: 0.6em; }
+.schema ul::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: calc(1rem - 1px);
+  border-left: 1px solid var(--rand);
+}
+.schema .in::after { right: 0; }
+.schema .uit::after { left: 0; }
+.schema .draad { flex: 1; min-width: 0.75rem; border-top: 1px solid var(--rand); }
+.schema .punt { width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--accent); flex: none; }
 
 .contact {
   border-top: 1px solid var(--lijn);
