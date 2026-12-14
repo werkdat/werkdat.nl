@@ -90,6 +90,37 @@ h1 {
 .intro p { text-wrap: pretty; }
 .intro p + p { margin-top: 1.25rem; }
 
+/* Proces onder de alinea: drie stappen op één lijn, de laatste is de stip.
+   Breed van links naar rechts, op de telefoon van boven naar beneden. */
+.proces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  padding: 0;
+  margin-top: 3.5rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.75rem;
+}
+.proces ul { list-style: none; padding: 1rem 0 0; border-top: 1px solid var(--rand); color: var(--zacht); }
+.stap { position: relative; }
+.stapnaam { display: block; padding-bottom: 1rem; line-height: 1.25rem; }
+.stap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(2.25rem - 6px);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--papier);
+  border: 1px solid var(--rand);
+}
+.stap:last-child::before { background: var(--accent); border-color: var(--accent); }
+.stap:last-child ul { border-top-color: transparent; }
+
 .contact {
   border-top: 1px solid var(--lijn);
   padding: 1.5rem 0 2.5rem;
@@ -132,5 +163,11 @@ footer { border-top: 1px solid var(--rand); padding-top: 1rem; }
   .intro { padding: 2.5rem 0; }
   h1 { margin-bottom: 1.5rem; }
   .kaarten { grid-template-columns: 1fr; }
+  .proces { grid-template-columns: 1fr; margin-top: 2.5rem; margin-left: 6px; }
+  .stap { border-left: 1px solid var(--rand); padding: 0 0 1.75rem 1.5rem; }
+  .stap:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .stap::before { left: -7px; top: 0; }
+  .stapnaam { padding-bottom: 0.25rem; line-height: 13px; }
+  .proces ul { border-top: 0; padding-top: 0.5rem; }
   .kaart h3 { font-size: 1.125rem; }
 }
