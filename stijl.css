@@ -90,6 +90,15 @@ h1 {
 .intro p { text-wrap: pretty; }
 .intro p + p { margin-top: 1.25rem; }
 
+/* Schema onder de alinea: verspreid, één plek, inzetten */
+.schema { display: block; width: 100%; max-width: 28rem; margin-top: 3rem; }
+.schema text { font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+.schema .los { fill: var(--zacht); }
+.schema .vast { fill: var(--tekst); }
+.schema .lijn { stroke: var(--rand); stroke-width: 1; fill: none; }
+.schema .plek { fill: var(--vak); stroke: var(--rand); stroke-width: 1; }
+.schema .punt { fill: var(--accent); }
+
 .contact {
   border-top: 1px solid var(--lijn);
   padding: 1.5rem 0 2.5rem;
